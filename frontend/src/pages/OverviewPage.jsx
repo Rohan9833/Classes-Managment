@@ -43,7 +43,7 @@ function Principal({ go }) {
   const { token } = useAuth();
   const [lectures, setLectures] = useState([]);
   const [scheduleError, setScheduleError] = useState("");
-  const [dashboard, setDashboard] = useState({ loading: true, students: null, teachers: null, present: null, attendancePct: null, collected: null, pending: null, homework: null, error: "" });
+  const [dashboard, setDashboard] = useState({ loading: true, students: null, teachers: null, present: null, attendancePct: null, collected: null, pending: null, homework: null, notices: null, error: "" });
 
   useEffect(() => {
     if (!token) return;
@@ -77,21 +77,23 @@ function Principal({ go }) {
       withTimeout(getTodayAttendanceSummaryApi(token), "Attendance"),
       withTimeout(listStudentFeesApi(token), "Fees"),
       withTimeout(api.get("/api/homework", token), "Homework"),
+      withTimeout(listNoticesApi(token), "Notices"),
     ]).then((results) => {
       if (!active) return;
-      const [studentsResult, teachersResult, attendanceResult, feesResult, homeworkResult] = results;
+      const [studentsResult, teachersResult, attendanceResult, feesResult, homeworkResult, noticesResult] = results;
       const students = studentsResult.status === "fulfilled" ? asArray(studentsResult.value, "users", "students") : null;
       const teachers = teachersResult.status === "fulfilled" ? asArray(teachersResult.value, "users", "teachers") : null;
       const attendance = attendanceResult.status === "fulfilled" ? (attendanceResult.value?.summary || attendanceResult.value) : null;
       const fees = feesResult.status === "fulfilled" ? asArray(feesResult.value, "fees", "records") : null;
       const homework = homeworkResult.status === "fulfilled" ? asArray(homeworkResult.value, "homework", "assignments") : null;
+      const notices = noticesResult.status === "fulfilled" ? asArray(noticesResult.value, "notices") : null;
       const collected = fees?.reduce((sum, fee) => sum + Number(fee.paidAmount ?? fee.amountPaid ?? 0), 0) ?? null;
       const pending = fees?.reduce((sum, fee) => sum + Number(fee.pendingAmount ?? fee.balance ?? 0), 0) ?? null;
       const present = attendance ? Number(attendance.present ?? attendance.presentCount ?? 0) : null;
       const attendancePct = students && present !== null
         ? (students.length ? Math.round((present / students.length) * 100) : 0)
         : null;
-      const failedLabels = ["students", "teachers", "attendance", "fees", "homework"]
+      const failedLabels = ["students", "teachers", "attendance", "fees", "homework", "notices"]
         .filter((_, index) => results[index].status === "rejected");
       setDashboard({
         loading: false,
@@ -102,6 +104,7 @@ function Principal({ go }) {
         collected,
         pending,
         homework: homework?.filter(item => item.status === "published").length ?? null,
+        notices: notices?.length ?? null,
         error: failedLabels.length
           ? "Unable to load " + failedLabels.join(", ") + " dashboard data. Check the API connection and permissions."
           : "",
@@ -134,17 +137,17 @@ function Principal({ go }) {
         </Card>
         <Card title="Quick Actions">
           <div className="attention">
-            <Attention icon={CreditCard} title="Fee payments" text={dashboard.loading ? "Loading fee data…" : dashboard.pending === null ? "Fee data unavailable" : dashboard.pending > 0 ? money(dashboard.pending) + " fees pending" : "No pending fees reported"} tone="amber" />
-            <Attention icon={Users} title="Attendance" text={dashboard.loading ? "Loading attendance…" : dashboard.present === null || dashboard.students === null ? "Attendance data unavailable" : absent + " students not marked present today"} tone="red" />
-            <Attention icon={ClipboardList} title="Homework" text={dashboard.loading ? "Loading homework…" : dashboard.homework === null ? "Homework data unavailable" : dashboard.homework + " published assignment(s)"} tone="green" />
+            <Attention icon={CreditCard} title="Fee payments" text={dashboard.loading ? "Loading fee data…" : dashboard.pending === null ? "Fee data unavailable" : dashboard.pending > 0 ? money(dashboard.pending) + " fees pending" : "No pending fees reported"} tone="amber" onClick={() => go("fees")} />
+            <Attention icon={Users} title="Attendance" text={dashboard.loading ? "Loading attendance…" : dashboard.present === null || dashboard.students === null ? "Attendance data unavailable" : absent + " students not marked present today"} tone="red" onClick={() => go("attendance")} />
+            <Attention icon={ClipboardList} title="Homework" text={dashboard.loading ? "Loading homework…" : dashboard.homework === null ? "Homework data unavailable" : dashboard.homework + " published assignment(s)"} tone="green" onClick={() => go("homework")} />
           </div>
         </Card>
       </div>
       <div className="quick-grid">
-        <Quick icon={CalendarDays} title="Set timetable" text="Plan daily, weekly or monthly lectures" onClick={() => go("timetable")} />
-        <Quick icon={UserPlus} title="Add people" text="Create student, teacher or parent records" onClick={() => go("students")} />
-        <Quick icon={CreditCard} title="Manage fees" text="Track paid and pending fees" onClick={() => go("fees")} />
-        <Quick icon={MessageSquare} title="Send notice" text="Notify parents and students" onClick={() => go("notices")} />
+        <Quick icon={CalendarDays} title="Set timetable" text={dashboard.loading ? "Loading today's schedule…" : lectures.length ? lectures.length + " lecture" + (lectures.length === 1 ? "" : "s") + " scheduled today" : "No lectures scheduled today"} onClick={() => go("timetable")} />
+        <Quick icon={UserPlus} title="Add people" text={dashboard.loading ? "Loading people…" : dashboard.students === null || dashboard.teachers === null ? "People data unavailable" : dashboard.students + " students · " + dashboard.teachers + " teachers registered"} onClick={() => go("students")} />
+        <Quick icon={CreditCard} title="Manage fees" text={dashboard.loading ? "Loading fee records…" : dashboard.collected === null || dashboard.pending === null ? "Fee data unavailable" : money(dashboard.collected) + " collected · " + money(dashboard.pending) + " pending"} onClick={() => go("fees")} />
+        <Quick icon={MessageSquare} title="Send notice" text={dashboard.loading ? "Loading notices…" : dashboard.notices === null ? "Notice data unavailable" : dashboard.notices + " notice" + (dashboard.notices === 1 ? "" : "s") + " sent so far"} onClick={() => go("notices")} />
       </div>
     </>
   );

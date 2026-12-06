@@ -12,8 +12,10 @@ export function ScheduleRow({time,subject,teacher,room,status}) {
 export function Quick({icon:Icon,title,text,onClick}) {
   return <button className="quick-card" onClick={onClick}><span><Icon size={19}/></span><div><strong>{title}</strong><small>{text}</small></div><ChevronRight size={15}/></button>
 }
-export function Attention({icon:Icon,title,text,tone}) {
-  return <div className="attention-row"><span className={tone}><Icon size={17}/></span><div><strong>{title}</strong><p>{text}</p></div><ChevronRight size={15}/></div>
+export function Attention({icon:Icon,title,text,tone,onClick}) {
+  const content = <><span className={tone}><Icon size={17}/></span><div><strong>{title}</strong><p>{text}</p></div><ChevronRight size={15}/></>
+  if (onClick) return <button type="button" className="attention-row attention-action" onClick={onClick}>{content}</button>
+  return <div className="attention-row">{content}</div>
 }
 export function Child({name,className,attendance,score}) {
   return <div className="child-row"><div className="avatar green">{name[0]}</div><div><strong>{name}</strong><span>{className}</span></div><div className="child-metric"><small>Attendance</small><b>{attendance}</b></div><div className="child-metric"><small>Average</small><b>{score}</b></div></div>
