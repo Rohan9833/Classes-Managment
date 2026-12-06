@@ -1,0 +1,87 @@
+.workflow-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:4px 0 8px}.workflow-form label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650;color:var(--text,#222)}.workflow-form input,.workflow-form select,.workflow-form textarea,.workflow-submit textarea,.marks-table input{width:100%;min-width:0;border:1px solid var(--border,#dedede);border-radius:10px;padding:10px 12px;background:var(--surface,#fff);color:var(--text,#222);font:inherit}.workflow-form .workflow-full{grid-column:1/-1}.workflow-alert,.workflow-notice{padding:11px 14px;border:1px solid var(--border,#ddd);border-radius:10px;font-size:13px;margin:10px 0}.workflow-alert{border-color:#d65b5b;color:#a32121}.workflow-notice{color:var(--text,#222);background:var(--surface,#fafafa)}.workflow-empty{min-height:140px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;padding:26px;text-align:center;color:var(--muted,#777)}.workflow-empty strong{color:var(--text,#222)}.workflow-empty span{max-width:520px;font-size:13px;line-height:1.5}.workflow-list{display:flex;flex-direction:column}.workflow-item{padding:18px 0;border-bottom:1px solid var(--border,#eee)}.workflow-item:last-child{border-bottom:0}.workflow-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.workflow-item h3{font-size:16px;margin:5px 0;color:var(--text,#222)}.workflow-item p{font-size:13px;line-height:1.55;color:var(--muted,#666);margin:8px 0}.workflow-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted,#777);font-weight:700}.workflow-meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted,#777);font-size:12px;margin-top:12px}.workflow-submit{display:grid;gap:10px;margin-top:14px}.workflow-submit button,.workflow-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px}.workflow-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.marks-table{display:grid;gap:8px;margin-top:14px}.marks-table label{display:grid;grid-template-columns:minmax(0,1fr) 100px auto;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border,#eee);border-radius:10px;font-size:13px}.marks-table input{padding:8px}.marks-table small{color:var(--muted,#777)}.result-score{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border,#eee);font-size:13px}.result-score strong{margin-left:auto}.result-score small{color:var(--muted,#777)}@media(max-width:600px){.workflow-form{grid-template-columns:1fr}.workflow-form .workflow-full{grid-column:auto}.workflow-item-top{align-items:flex-start}.marks-table label{grid-template-columns:minmax(0,1fr) 76px auto;gap:7px}.workflow-actions button{flex:1}.workflow-form button{width:100%}}
+.parent-attendance-summary{display:flex;align-items:center;gap:18px;padding:16px 0}
+.parent-attendance-percent{font-size:28px;font-weight:800;color:var(--dark,#173d30);line-height:1;min-width:78px}
+.parent-attendance-percent small{display:block;font-size:9px;font-weight:600;color:var(--muted,#78877f);margin-top:6px}
+.parent-attendance-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1}
+.parent-attendance-counts>div{border:1px solid var(--border,#e4eae6);background:#fbfdfc;border-radius:10px;padding:10px;text-align:center}
+.parent-attendance-counts strong{display:block;font-size:17px;color:var(--text,#173d30)}
+.parent-attendance-counts span{display:block;font-size:9px;color:var(--muted,#78877f);margin-top:3px}
+.parent-attendance-today{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:9px;margin:4px 0 14px;font-size:12px}
+.parent-attendance-today strong{margin-left:auto}
+.parent-attendance-today.present{background:#eaf5ee;color:#28734a}
+.parent-attendance-today.absent{background:#fff0ef;color:#b44b46}
+.parent-attendance-history{border-top:1px solid var(--border,#e7ece9);padding-top:13px}
+.parent-attendance-history h3{font-size:12px;margin:0 0 8px}
+.parent-attendance-day{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eef1ef;font-size:11px}
+.parent-attendance-day>span{flex:1;color:var(--text,#333)}
+.parent-attendance-day strong{display:inline-flex;align-items:center;gap:4px;font-size:10px}
+.parent-attendance-day strong.present{color:#28734a}
+.parent-attendance-day strong.absent{color:#b44b46}
+.parent-attendance-day small{color:var(--muted,#78877f);font-size:9px}
+.parent-attendance-empty{min-height:90px}
+@media(max-width:400px){.parent-attendance-summary{gap:10px}.parent-attendance-percent{font-size:24px;min-width:64px}.parent-attendance-counts{gap:5px}.parent-attendance-counts>div{padding:8px 5px}.parent-attendance-counts strong{font-size:15px}.parent-attendance-day{gap:5px;font-size:10px}}
+
+/* Parent attendance mobile spacing — desktop rules remain unchanged */
+@media(max-width:600px){
+ .parent-attendance-summary{display:grid;grid-template-columns:1fr;gap:12px;padding:14px 0}
+ .parent-attendance-percent{min-width:0;font-size:30px}
+ .parent-attendance-percent small{font-size:11px;margin-top:5px}
+ .parent-attendance-counts{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .parent-attendance-counts>div{min-width:0;padding:11px 6px;border-radius:10px}
+ .parent-attendance-counts strong{font-size:18px}
+ .parent-attendance-counts span{font-size:10px}
+ .parent-attendance-history{padding-top:12px}
+ .parent-attendance-day{gap:7px;padding:11px 0;font-size:11px;flex-wrap:wrap}
+ .parent-attendance-day>span{min-width:0;flex:1 1 120px}
+ .parent-attendance-day strong{flex:0 0 auto;font-size:10px}
+ .parent-attendance-day small{flex:0 0 auto}
+}
+@media(max-width:380px){
+ .parent-attendance-counts{gap:6px}
+ .parent-attendance-counts>div{padding:10px 4px}
+ .parent-attendance-counts span{font-size:9px}
+ .parent-attendance-day>span{flex-basis:105px}
+}
+
+/* Parent attendance card breathing room and responsive alignment */
+.parent-attendance-summary{
+ box-sizing:border-box;
+ width:100%;
+ padding:20px 18px;
+ display:grid;
+ grid-template-columns:minmax(78px,92px) minmax(0,1fr);
+ align-items:center;
+ gap:16px;
+}
+.parent-attendance-percent{
+ box-sizing:border-box;
+ min-width:0;
+ width:100%;
+ text-align:left;
+ font-size:30px;
+}
+.parent-attendance-counts{min-width:0;width:100%;gap:10px}
+.parent-attendance-counts>div{box-sizing:border-box;padding:14px 10px}
+.parent-attendance-history{box-sizing:border-box;padding:16px 18px 4px}
+.parent-attendance-history h3{margin-bottom:12px}
+.parent-attendance-day{padding:13px 0;gap:12px;font-size:12px}
+.parent-attendance-day>span{min-width:0}
+.parent-attendance-day strong{font-size:11px}
+.parent-attendance-today{margin:8px 18px 16px}
+.parent-attendance-empty{margin:0 18px 16px}
+@media(max-width:600px){
+ .parent-attendance-summary{grid-template-columns:1fr;gap:12px;padding:18px 16px}
+ .parent-attendance-percent{font-size:30px}
+ .parent-attendance-counts{gap:8px}
+ .parent-attendance-counts>div{padding:12px 7px}
+ .parent-attendance-history{padding:15px 16px 4px}
+ .parent-attendance-day{padding:12px 0;gap:8px}
+ .parent-attendance-today{margin:6px 16px 14px}
+ .parent-attendance-empty{margin:0 16px 14px}
+}
+
+.attendance-pagination{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 0 8px;margin-top:8px;border-top:1px solid var(--border,#e7ece9)}
+.attendance-pagination button{border:1px solid var(--border,#dfe7e2);background:var(--surface,#fff);border-radius:8px;padding:8px 12px;font-size:11px;font-weight:600;color:var(--text,#173d30);cursor:pointer}
+.attendance-pagination button:disabled{opacity:.4;cursor:not-allowed}
+.attendance-pagination span{font-size:11px;color:var(--muted,#78877f);white-space:nowrap}
+@media(max-width:400px){.attendance-pagination{gap:8px}.attendance-pagination button{padding:8px 10px}}

@@ -1,0 +1,11 @@
+{
+  "name": "classes-managment",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File dev.ps1",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "setup": "cd frontend && npm install && cd ..\\backend && npm install && cd .."
+  }
+}
