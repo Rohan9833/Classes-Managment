@@ -500,7 +500,7 @@
 /* People detail views */
 .people-clickable-row{cursor:pointer;}
 .people-clickable-row:focus-visible{outline:2px solid #78ad8a;outline-offset:-2px;border-radius:8px;}
-.person-detail-page{display:grid;gap:18px;padding:4px 0 8px;}
+.person-detail-page{display:grid;gap:18px;padding:18px 16px 22px;}
 .person-detail-page>.secondary{justify-self:start;display:inline-flex;align-items:center;gap:7px;}
 .person-detail-hero{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#f9fcfa;}
 .person-detail-hero h2{margin:0;font-size:18px;}.person-detail-hero p{margin:4px 0;color:var(--muted);font-size:10px;}.person-detail-hero span:not(.avatar){color:var(--muted);font-size:9px;}
