@@ -264,6 +264,8 @@
 .attendance-student-time{color:var(--dark);font-size:8px;font-weight:700}
 .attendance-empty{padding:28px;text-align:center;color:var(--muted);font-size:9px}
 .attendance-history-range{padding:12px 20px;color:var(--muted);font-size:8px}
+.attendance-history-pager{display:flex;align-items:center;gap:10px}
+.attendance-history-pager strong{font-size:12px;color:var(--dark);min-width:118px;text-align:center}
 .attendance-history-table{padding:0 17px 10px}
 .attendance-history-row{width:100%;min-height:48px;display:grid;grid-template-columns:1.4fr 1fr .7fr .7fr .6fr;align-items:center;gap:8px;border:0;border-bottom:1px solid #edf2ef;background:transparent;text-align:left;color:var(--ink);font-size:9px}
 .attendance-history-row:hover,.attendance-history-row.selected{background:#f6faf7}.attendance-history-row.header{min-height:34px;color:var(--muted);font-size:7px;letter-spacing:.8px;font-weight:850}
