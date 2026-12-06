@@ -7,6 +7,7 @@ import {
   LoaderCircle,
   Plus,
   ReceiptText,
+  Search,
   Users,
   X,
 } from "lucide-react";
@@ -55,7 +56,10 @@ export default function FeesPage() {
   const [records, setRecords] = useState([]);
   const [parentFees, setParentFees] = useState([]);
   const [classDivisions, setClassDivisions] = useState([]);
-  const [classFilter, setClassFilter] = useState("");
+  const [studentSearch, setStudentSearch] = useState("");
+  const [stdFilter, setStdFilter] = useState("");
+  const [divisionFilter, setDivisionFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
 
   const [loading, setLoading] = useState(principal || parent);
   const [error, setError] = useState("");
@@ -111,18 +115,62 @@ export default function FeesPage() {
     }
   }, [token, principal]);
 
-  // Filter principal fee records
-  const visible = useMemo(() => {
-    const q = (search || "").toLowerCase().trim();
+  // Std options from the configured classes, e.g. { value: "11", label: "Class 11" }
+  const stdOptions = useMemo(() => {
+    const byStandard = new Map();
+    classDivisions.forEach((item) => {
+      if (!byStandard.has(String(item.standard))) {
+        byStandard.set(String(item.standard), item.standardLabel || `Class ${item.standard}`);
+      }
+    });
+    return [...byStandard.entries()]
+      .map(([value, label]) => ({ value, label }))
+      .sort((a, b) => Number(a.value) - Number(b.value));
+  }, [classDivisions]);
 
-    return records.filter(
-      (record) =>
-        (!classFilter || record.student.classDivisionId === classFilter) &&
-        `${record.student.name} ${record.student.className || ""} ${record.status}`
-          .toLowerCase()
-          .includes(q),
-    );
-  }, [records, search, classFilter]);
+  // Division options, narrowed to the selected std when one is chosen
+  const divisionOptions = useMemo(() => {
+    const divisions = new Set();
+    classDivisions
+      .filter((item) => !stdFilter || String(item.standard) === stdFilter)
+      .forEach((item) => divisions.add(item.division));
+    return [...divisions].sort();
+  }, [classDivisions, stdFilter]);
+
+  const hasActiveFilters = Boolean(
+    studentSearch.trim() || stdFilter || divisionFilter || statusFilter,
+  );
+
+  const clearFilters = () => {
+    setStudentSearch("");
+    setStdFilter("");
+    setDivisionFilter("");
+    setStatusFilter("");
+  };
+
+  // Filter principal fee records by the page search, the top-bar search, std, division and status
+  const visible = useMemo(() => {
+    const queries = [search, studentSearch]
+      .map((value) => (value || "").toLowerCase().trim())
+      .filter(Boolean);
+
+    return records.filter((record) => {
+      // The record's configured class/division (falls back to matching its class name)
+      const division =
+        classDivisions.find((item) => item.id === record.student.classDivisionId) ||
+        classDivisions.find((item) => item.displayName === record.student.className) ||
+        null;
+      const haystack =
+        `${record.student.name} ${record.student.email || ""} ${record.student.phone || ""} ${record.student.className || ""} ${record.status}`.toLowerCase();
+
+      return (
+        queries.every((q) => haystack.includes(q)) &&
+        (!stdFilter || String(division?.standard ?? "") === stdFilter) &&
+        (!divisionFilter || (division?.division || "") === divisionFilter) &&
+        (!statusFilter || record.status === statusFilter)
+      );
+    });
+  }, [records, search, studentSearch, stdFilter, divisionFilter, statusFilter, classDivisions]);
 
   // Principal fee totals
   const totals = useMemo(
@@ -427,21 +475,85 @@ export default function FeesPage() {
 
       <Card title="Student fee records">
         <div className="fee-filter-row">
-          <label>
-            Class / Division
-            <select
-              value={classFilter}
-              onChange={(event) => setClassFilter(event.target.value)}
-            >
-              <option value="">All configured classes</option>
+          <label className="fee-search-field">
+            Search student
+            <span className="fee-search-input">
+              <Search size={15} />
+              <input
+                type="search"
+                value={studentSearch}
+                onChange={(event) => setStudentSearch(event.target.value)}
+                placeholder="Search by name, email or phone"
+              />
+              {studentSearch && (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => setStudentSearch("")}
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </span>
+          </label>
 
-              {classDivisions.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.displayName}
+          <label>
+            Std
+            <select
+              value={stdFilter}
+              onChange={(event) => {
+                setStdFilter(event.target.value);
+                setDivisionFilter("");
+              }}
+            >
+              <option value="">All std</option>
+
+              {stdOptions.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.label}
                 </option>
               ))}
             </select>
           </label>
+
+          <label>
+            Division
+            <select
+              value={divisionFilter}
+              onChange={(event) => setDivisionFilter(event.target.value)}
+            >
+              <option value="">All divisions</option>
+
+              {divisionOptions.map((division) => (
+                <option key={division} value={division}>
+                  {division}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            Status
+            <select
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value)}
+            >
+              <option value="">All statuses</option>
+              <option value="Paid">Paid</option>
+              <option value="Partially paid">Partially paid</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </label>
+
+          {hasActiveFilters && (
+            <button type="button" className="fee-clear-filters" onClick={clearFilters}>
+              Clear filters
+            </button>
+          )}
+        </div>
+
+        <div className="fee-results-count">
+          Showing {visible.length} of {records.length} students
         </div>
 
         {loading ? (
@@ -522,7 +634,11 @@ export default function FeesPage() {
             ))}
           </div>
         ) : (
-          <div className="fee-state">No students found.</div>
+          <div className="fee-state">
+            {hasActiveFilters || search
+              ? "No students match your search or filters."
+              : "No students found."}
+          </div>
         )}
       </Card>
 
