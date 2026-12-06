@@ -117,3 +117,7 @@
  .exam-result-score{min-width:0;align-items:flex-start;padding-left:0}
  .exam-result-row button{margin-left:0}
 }
+
+/* Exam schedule: side padding inside the cards (desktop had none) */
+.exam-schedule-form{padding:17px}
+.exam-schedule-card{padding:17px}
