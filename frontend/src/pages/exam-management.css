@@ -121,3 +121,16 @@
 /* Exam schedule: side padding inside the cards (desktop had none) */
 .exam-schedule-form{padding:17px}
 .exam-schedule-card{padding:17px}
+
+/* Exam cards: side padding for card bodies (forms, filters, lists, papers) */
+.exam-form{padding:17px}
+.exam-filter-grid{padding-left:17px;padding-right:17px}
+.exam-list-head{padding-left:17px;padding-right:17px}
+.exam-bank-item{padding-left:17px;padding-right:17px}
+.exam-paper-grid{padding:17px}
+.exam-import-intro{padding:17px 17px 0}
+.exam-import-assignment{padding-left:17px;padding-right:17px}
+.exam-column-map{padding-left:17px;padding-right:17px}
+.exam-result-row{padding-left:17px;padding-right:17px}
+.exam-results-toolbar{padding:17px 17px 0}
+.exam-question-content{padding:5px 17px}

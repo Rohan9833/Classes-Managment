@@ -85,3 +85,7 @@
 .attendance-pagination button:disabled{opacity:.4;cursor:not-allowed}
 .attendance-pagination span{font-size:11px;color:var(--muted,#78877f);white-space:nowrap}
 @media(max-width:400px){.attendance-pagination{gap:8px}.attendance-pagination button{padding:8px 10px}}
+
+/* Homework cards: side padding for items and the create form */
+.workflow-item{padding:18px 17px}
+.workflow-form{padding:4px 17px 8px}
