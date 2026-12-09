@@ -1349,3 +1349,55 @@
 .parent-no-payment{min-height:90px}
 @media(max-width:700px){.parent-fee-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.parent-fee-values{grid-template-columns:repeat(2,minmax(0,1fr))}.parent-fee-record{padding:12px}}
 @media(max-width:380px){.parent-fee-values>div{padding:9px}.parent-fee-values strong{font-size:12px}}
+
+
+/* Parent children cards: App.css is shared by ChildrenPage, so keep these
+   styles here rather than in the attendance-only workflow stylesheet. */
+.child-grid .person-detail-hero{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:20px;
+  box-sizing:border-box;
+}
+.child-grid .person-detail-hero>.avatar{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  min-width:38px;
+  margin:0;
+  padding:0;
+  border-radius:50%;
+  box-sizing:border-box;
+  line-height:1;
+  text-align:center;
+  font-size:12px;
+  font-weight:800;
+  overflow:hidden;
+}
+.child-grid .person-detail-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  padding:0 12px 12px;
+  box-sizing:border-box;
+}
+.child-grid .person-detail-grid>div{
+  min-width:0;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#fff;
+  box-sizing:border-box;
+}
+@media(max-width:600px){
+  .child-grid .person-detail-hero{padding:16px;gap:12px}
+  .child-grid .person-detail-grid{gap:8px;padding:0 10px 10px}
+  .child-grid .person-detail-grid>div{padding:13px}
+}
+@media(max-width:420px){
+  .child-grid .person-detail-grid{grid-template-columns:minmax(0,1fr)}
+}
