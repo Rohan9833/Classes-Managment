@@ -1,10 +1,1 @@
-﻿{
-  "scripts": {
-    "backend": "cd backend && npm run dev",
-    "frontend": "cd frontend && npm run dev",
-    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File dev.ps1",
-    "dev:frontend": "npm --prefix frontend run dev",
-    "dev:backend": "npm --prefix backend run dev",
-    "setup": "cd frontend && npm install && cd ..\\backend && npm install && cd .."
-  }
-}
+{"scripts":{"backend":"cd backend && npm run dev","frontend":"cd frontend && npm run dev","dev":"powershell -NoProfile -ExecutionPolicy Bypass -File dev.ps1","dev:frontend":"npm --prefix frontend run dev","dev:backend":"npm --prefix backend run dev","setup":"cd frontend && npm install && cd ..\\backend && npm install && cd .."}}
